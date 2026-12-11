@@ -25,21 +25,21 @@ The dataset is built from two primary sources, joined on a common `location_id`:
 - **Historical Weather Observations (2010–June 2024)** — daily temperature, precipitation, wind speed, shortwave radiation, sunshine duration, and evapotranspiration.
 - **Geographical & Location Data** — city names, district identifiers, latitudes, longitudes, and elevations, enabling precise mapping of weather metrics.
 
-Data preparation involved standardising feature columns and date formats, linking location IDs to weather observations, and removing missing/invalid records — producing a robust daily weather record for every district in Sri Lanka over a 14.5-year period, suitable for large-scale distributed processing and modelling.
+Data preparation involved standardising feature columns and date formats, linking location IDs to weather observations, and removing missing/invalid records, producing a robust daily weather record for every district in Sri Lanka over a 14.5-year period, suitable for large-scale distributed processing and modelling.
 
 ## Big Data Architecture & Descriptive Analysis
 
 A multi-framework pipeline was used, with each tool matched to the type of processing required:
 
 ### Hadoop MapReduce — Aggregation & Extreme Event Detection
-- **Monthly aggregation per district:** weather and location datasets were joined in a MapReduce job — the Mapper tagged and emitted records by location ID, and the Reducer aggregated total precipitation and computed average temperature per city, year, and month.
+- **Monthly aggregation per district:** weather and location datasets were joined in a MapReduce job, the Mapper tagged and emitted records by location ID, and the Reducer aggregated total precipitation and computed average temperature per city, year, and month.
 - **Wettest month detection:** a second job summed total precipitation across all districts per month and tracked the running maximum to identify the wettest month in the dataset.
 - **Finding:** the month with the highest total precipitation across the dataset was **November 2021**.
 
 ### Apache Hive — Scalable SQL Querying
 - External tables and lightweight views were created over the location and weather data to support scalable SQL-based analysis.
 - **Top 10 most temperate cities:** identified via average maximum temperature per city.
-- **Seasonal evapotranspiration:** average evapotranspiration was calculated per city and year across Sri Lanka's two major agricultural seasons — **Sep–Mar** and **Apr–Aug**.
+- **Seasonal evapotranspiration:** average evapotranspiration was calculated per city and year across Sri Lanka's two major agricultural seasons: **Sep–Mar** and **Apr–Aug**.
 
 ### Apache Spark — Scalable In-Memory Analytics
 - **Shortwave radiation analysis:** days with shortwave radiation above 15 MJ/m² were flagged, then aggregated by city, year, and month to compute the monthly percentage of high-radiation days.
@@ -50,10 +50,10 @@ A multi-framework pipeline was used, with each tool matched to the type of proce
 Extending beyond descriptive analytics, a predictive model was built to anticipate **low evapotranspiration (ET₀) events** during May — a transitional, agriculturally sensitive month between monsoon phases.
 
 - **Labelling approach:** low ET₀ events were defined data-drivenly as observations below the **25th percentile** of May ET₀ values, which also introduced class imbalance that was accounted for during evaluation.
-- **Features:** precipitation hours, sunshine duration, and max wind speed — established physical drivers of evapotranspiration, used without needing explicit scaling for the tree-based models.
+- **Features:** precipitation hours, sunshine duration, and max wind speed, established physical drivers of evapotranspiration, used without needing explicit scaling for the tree-based models.
 - **Models compared:** Linear Regression (baseline), Random Forest Regressor, and Gradient Boosted Trees, each tuned via grid search and evaluated with 5-fold cross-validation on RMSE, MAE, and R².
-- **Best model — Random Forest:** RMSE ≈ 0.48, MAE ≈ 0.37, **R² ≈ 0.84**, with a **recall of ~93%** for correctly identifying low-ET₀ cases — important since missing such events risks over-irrigation or water misallocation.
-- **Findings:** low ET₀ events in May are associated with moderate-to-high precipitation durations, reduced sunshine hours, and moderate wind speeds insufficient to offset moisture saturation — consistent with cloud-cover-dominated, pre-monsoon transition conditions. Feature importance confirmed precipitation and sunshine duration as the strongest drivers, and residual diagnostics (visualised in Apache Zeppelin) showed no significant model bias across districts.
+- **Best model — Random Forest:** RMSE ≈ 0.48, MAE ≈ 0.37, **R² ≈ 0.84**, with a **recall of ~93%** for correctly identifying low-ET₀ cases, important since missing such events risks over-irrigation or water misallocation.
+- **Findings:** low ET₀ events in May are associated with moderate-to-high precipitation durations, reduced sunshine hours, and moderate wind speeds insufficient to offset moisture saturation, consistent with cloud-cover-dominated, pre-monsoon transition conditions. Feature importance confirmed precipitation and sunshine duration as the strongest drivers, and residual diagnostics (visualized in Apache Zeppelin) showed no significant model bias across districts.
 
 
 ![image](images/1.png)
@@ -75,7 +75,7 @@ The results are presented across **three interactive dashboards**, each built on
 A district-level map, weekly max temperature trend, extreme-events chart, and heatmap, alongside KPI cards for **% High-Radiation Months (>15 MJ/m²)**, **Average Evapotranspiration (Apr–Aug and Sep–Mar)**, **Extreme Events count**, and the **Most Precipitous Month**.
 
 ### Precipitation Analysis
-Heatmaps, bar charts, and a trendline of precipitation by district and month, with KPIs for **Total Precipitation**, **% of Months Above Threshold**, and the **Highest/Lowest Precipitation District and Month** — plus a "Top 5 Districts by Highest Precipitation" ranking.
+Heatmaps, bar charts, and a trendline of precipitation by district and month, with KPIs for **Total Precipitation**, **% of Months Above Threshold**, and the **Highest/Lowest Precipitation District and Month** plus a "Top 5 Districts by Highest Precipitation" ranking.
 
 ### Temperature Analysis
 Bar charts and heatmaps of temperature by district and month, districts exceeding 30°C, and KPIs for the **Hottest Month, Hottest Region, Hottest Year**, and **% of Hot Months per Year**.
