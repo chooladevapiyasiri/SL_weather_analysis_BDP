@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-This project analyses **14 years (2010–June 2024) of daily weather observations across every district of Sri Lanka**, using a multi-framework big data architecture — **Hadoop MapReduce, Apache Hive, and Apache Spark** — to extract monthly, seasonal, and extreme-weather trends from a large historical meteorological dataset. Beyond descriptive analytics, the project extends into **predictive modelling with Spark MLlib**, forecasting low evapotranspiration (ET₀) events to support irrigation and water-resource planning, with an interactive **Tableau** dashboard presenting the results for decision-makers.
+This project analyses **14 years (2010–June 2024) of daily weather observations across every district of Sri Lanka**, using a multi-framework big data architecture: **Hadoop MapReduce, Apache Hive, and Apache Spark** to extract monthly, seasonal, and extreme-weather trends from a large historical meteorological dataset. Beyond descriptive analytics, the project extends into **predictive modelling with Spark MLlib**, forecasting low evapotranspiration (ET₀) events to support irrigation and water-resource planning, with an interactive **Tableau** dashboard presenting the results for decision-makers.
 
 **Live Dashboard:** [View the interactive Tableau dashboard](https://public.tableau.com/views/SriLankaAnalyticsDashboard_17677487310780/Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
